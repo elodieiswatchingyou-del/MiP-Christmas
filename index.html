@@ -97,6 +97,23 @@
 .archive.revealed .letter{opacity:1;transform:translateY(0)}
 .archive .log{opacity:0;transition:opacity .8s ease}
 .archive.revealed .log{opacity:1}
+
+.transfer-screen{position:fixed;inset:0;z-index:1150;display:flex;align-items:center;justify-content:center;padding:24px;background:#edf3ef;color:#33443b;font-family:Arial,'Noto Serif SC',sans-serif}
+.transfer-card{width:min(430px,100%);padding:34px 32px 30px;background:#fff;border:1px solid #d5e2d9;box-shadow:0 14px 48px #233b2d18;text-align:center}
+.transfer-mark{width:42px;height:42px;border-radius:50%;margin:0 auto 18px;background:#e5f1e8;color:#477a59;display:flex;align-items:center;justify-content:center;font-size:23px}
+.transfer-card h3{font-size:19px;font-weight:500;margin:0 0 12px;color:#334b3b}
+.transfer-card p{font-size:13px;line-height:1.8;color:#718076;margin:7px 0}
+.transfer-contact{font-size:16px!important;color:#3f7250!important;font-weight:600;margin:15px 0!important}
+.transfer-track{height:7px;background:#e6ece7;border-radius:8px;overflow:hidden;margin:24px 0 10px}
+.transfer-fill{height:100%;width:0;background:linear-gradient(90deg,#8ab99a,#4c8d64);border-radius:8px;animation:transfer-progress 4.8s linear forwards}
+.transfer-percent{font:11px monospace;color:#829087;text-align:right}
+@keyframes transfer-progress{to{width:100%}}
+.evidence-wrap{min-width:0}
+.evidence-wrap .evidence{height:210px;min-height:210px}
+.video-play{position:absolute;left:50%;top:48%;transform:translate(-50%,-50%);border:1px solid #e5d9d9;background:#160d0dcc;color:#fff;padding:12px 17px;font:11px Arial,sans-serif;letter-spacing:2px;cursor:pointer;white-space:nowrap}
+.video-play:hover{background:#8d2028}
+.evidence-credit{font:10px monospace;letter-spacing:1px;color:#927e80;padding:9px 2px 0}
+
 @media(prefers-reduced-motion:reduce){.voice-screen:before,.voice-screen:after{animation:none}.blood-line{animation:none;opacity:.85}.archive .letter,.archive .log{transition:none}}
 </style>
 </head>
@@ -131,7 +148,7 @@
 </main>
 <footer class="footer"><div class="eyebrow">LEVIATHAN CHILDREN'S WELFARE FOUNDATION</div><p>Every child deserves a little wonder at Christmas.</p><p>合作、资助及项目咨询：<a href="mailto:MiP@gmail.com">MiP@gmail.com</a></p><div class="tiny">© 2019 LEVIATHAN BIOTECHNOLOGY GROUP · ALL RIGHTS RESERVED · <a class="hidden-link" role="button" tabindex="0" data-action="open-gate" aria-label="Internal archive access" onclick="return window.handleAction(event)">INTERNAL</a></div><div class="morse" title="A decorative border detail" aria-label="Morse code decoration">-. --- - / .-. . .- .-..</div></footer>
 <div class="modal" id="gate"><div class="modalbox"><div class="eyebrow">RESTRICTED ARCHIVE</div><h2>Archive Access</h2><p class="lead">Please enter the access phrase to continue.</p><input id="code" type="text" autocomplete="off" placeholder="ACCESS CODE" aria-label="Access code"><div class="error" id="error"></div><button type="button" class="button" data-action="unlock" onclick="return window.handleAction(event)">UNLOCK ARCHIVE</button><p><button type="button" data-action="close-gate" style="border:0;background:none;color:#8a7b70;cursor:pointer;margin-top:12px;font-size:11px" onclick="return window.handleAction(event)">CANCEL</button></p></div></div>
-<div class="archive" id="archive"><div class="scan"></div><div class="voice-screen" aria-hidden="true"><div class="blood-line">好痛苦　好痛苦　好痛苦</div><div class="blood-line">好痛苦好痛苦好痛苦好痛苦</div><div class="blood-line">我想回家　我想回家</div><div class="blood-line">好痛苦</div><div class="blood-line">不要关门　不要关门</div><div class="blood-line">好痛苦好痛苦好痛苦</div><div class="blood-line">我没有不乖　我真的没有</div><div class="blood-line">好痛苦　好痛苦</div><div class="blood-line">谁来帮帮我</div><div class="blood-line">好痛苦好痛苦好痛苦好痛苦好痛苦</div><div class="blood-line">我想回家　我想回家　我想回家</div><div class="blood-line">好痛苦</div><div class="blood-line">不要碰我　不要碰我</div><div class="blood-line">好痛苦好痛苦好痛苦好痛苦</div><div class="blood-line">把名字还给我　把名字还给我</div><div class="blood-line">好痛苦　好痛苦　好痛苦</div><div class="blood-line">我想见妈妈</div><div class="blood-line">好痛苦好痛苦好痛苦好痛苦好痛苦</div><div class="blood-line">放我出去　让我出去</div><div class="blood-line">好痛苦</div><div class="blood-line">我不想待在这里　好痛苦</div><div class="blood-line">好痛苦好痛苦好痛苦</div><div class="blood-line">求求你们　让我出去</div><div class="blood-line">好痛苦　好痛苦　好痛苦　好痛苦</div><div class="blood-line">我已经很听话了</div><div class="blood-line">好痛苦好痛苦好痛苦好痛苦</div><div class="blood-line">不要再给我打针了</div><div class="blood-line">好痛苦　好痛苦</div><div class="blood-line">我想回家　我想回家</div><div class="blood-line">妈妈　妈妈　妈妈</div><div class="blood-line">好痛苦好痛苦好痛苦好痛苦好痛苦</div><div class="blood-line">我没有不乖……我没有……</div><div class="blood-line">好痛苦</div><div class="blood-line">谁来救救我们</div><div class="blood-line">好痛苦好痛苦好痛苦好痛苦</div><div class="blood-line">我想回家</div><div class="blood-line">好痛苦　好痛苦　好痛苦</div><div class="blood-line">不要把我一个人留在这里</div><div class="blood-line">好痛苦好痛苦好痛苦好痛苦好痛苦</div><div class="blood-line">好痛苦</div><div class="blood-line">我没有做错什么</div><div class="blood-line">好痛苦好痛苦好痛苦</div><div class="blood-line">求求你　好痛苦</div><div class="blood-line">我想回家　我想回家</div><div class="blood-line">好痛苦好痛苦好痛苦好痛苦好痛苦</div><div class="blood-line">好痛苦　好痛苦</div><div class="blood-line">谁来救救我们　好痛苦</div><div class="blood-line">好痛苦好痛苦好痛苦好痛苦</div></div><div class="archive-inner"><div class="warning">⚠ UNAUTHORIZED ARCHIVE ACCESS · PROJECT ARK</div><h2>THEY ARE NOT SAFE.</h2><div class="sub">RECOVERED DATA / ARCHIVE NODE 2019 / STATUS: CORRUPTED</div><div class="archive-grid"><div class="evidence"><span>RECORD 01 · OBSERVATION WARD</span></div><div class="evidence"><span>RECORD 02 · MEDICAL RESEARCH</span></div><div class="evidence"><span>RECORD 03 · SUBJECT REGISTRY</span></div><div class="evidence"><span>RECORD 04 · RESTRICTED AREA</span></div></div>
+<div class="archive" id="archive"><div class="scan"></div><div class="voice-screen" aria-hidden="true"><div class="blood-line">好痛苦　好痛苦　好痛苦</div><div class="blood-line">好痛苦好痛苦好痛苦好痛苦</div><div class="blood-line">我想回家　我想回家</div><div class="blood-line">好痛苦</div><div class="blood-line">不要关门　不要关门</div><div class="blood-line">好痛苦好痛苦好痛苦</div><div class="blood-line">我没有不乖　我真的没有</div><div class="blood-line">好痛苦　好痛苦</div><div class="blood-line">谁来帮帮我</div><div class="blood-line">好痛苦好痛苦好痛苦好痛苦好痛苦</div><div class="blood-line">我想回家　我想回家　我想回家</div><div class="blood-line">好痛苦</div><div class="blood-line">不要碰我　不要碰我</div><div class="blood-line">好痛苦好痛苦好痛苦好痛苦</div><div class="blood-line">把名字还给我　把名字还给我</div><div class="blood-line">好痛苦　好痛苦　好痛苦</div><div class="blood-line">我想见妈妈</div><div class="blood-line">好痛苦好痛苦好痛苦好痛苦好痛苦</div><div class="blood-line">放我出去　让我出去</div><div class="blood-line">好痛苦</div><div class="blood-line">我不想待在这里　好痛苦</div><div class="blood-line">好痛苦好痛苦好痛苦</div><div class="blood-line">求求你们　让我出去</div><div class="blood-line">好痛苦　好痛苦　好痛苦　好痛苦</div><div class="blood-line">我已经很听话了</div><div class="blood-line">好痛苦好痛苦好痛苦好痛苦</div><div class="blood-line">不要再给我打针了</div><div class="blood-line">好痛苦　好痛苦</div><div class="blood-line">我想回家　我想回家</div><div class="blood-line">妈妈　妈妈　妈妈</div><div class="blood-line">好痛苦好痛苦好痛苦好痛苦好痛苦</div><div class="blood-line">我没有不乖……我没有……</div><div class="blood-line">好痛苦</div><div class="blood-line">谁来救救我们</div><div class="blood-line">好痛苦好痛苦好痛苦好痛苦</div><div class="blood-line">我想回家</div><div class="blood-line">好痛苦　好痛苦　好痛苦</div><div class="blood-line">不要把我一个人留在这里</div><div class="blood-line">好痛苦好痛苦好痛苦好痛苦好痛苦</div><div class="blood-line">好痛苦</div><div class="blood-line">我没有做错什么</div><div class="blood-line">好痛苦好痛苦好痛苦</div><div class="blood-line">求求你　好痛苦</div><div class="blood-line">我想回家　我想回家</div><div class="blood-line">好痛苦好痛苦好痛苦好痛苦好痛苦</div><div class="blood-line">好痛苦　好痛苦</div><div class="blood-line">谁来救救我们　好痛苦</div><div class="blood-line">好痛苦好痛苦好痛苦好痛苦</div></div><div class="archive-inner"><div class="warning">⚠ UNAUTHORIZED ARCHIVE ACCESS · PROJECT ARK</div><h2>THEY ARE NOT SAFE.</h2><div class="sub">RECOVERED DATA / ARCHIVE NODE 2019 / STATUS: CORRUPTED</div><div class="archive-grid"><div class="evidence-wrap"><div class="evidence"><span>RECORD 01 · OBSERVATION WARD</span><button type="button" class="video-play" data-action="video-error" onclick="return window.handleAction(event)">▶ PLAY VIDEO</button></div><div class="evidence-credit">VIDEO PROVIDED BY PATRICK KADRIS</div></div><div class="evidence"><span>RECORD 02 · MEDICAL RESEARCH</span></div><div class="evidence"><span>RECORD 03 · SUBJECT REGISTRY</span></div><div class="evidence"><span>RECORD 04 · RESTRICTED AREA</span></div></div>
 <div class="log">[ARCHIVE ERROR] SUBJECT IDENTITIES: REDACTED<br>[ARCHIVE ERROR] WELFARE PROGRAM: MISREPRESENTED<br>[SYSTEM] PROJECT ARK / RECOVERED MESSAGE AVAILABLE</div>
 <article class="letter"><div class="warning">PERSONAL MESSAGE · RECOVERED DATA</div><h3>致发现这份档案的人</h3>
 <p>如果你能看到这段文字，说明你足够敏锐，发现了那些被隐藏在漂亮网页背后的东西。</p>
@@ -147,6 +164,7 @@
 (function () {
   "use strict";
   var archiveTimer = null;
+  var transferTimer = null;
   function el(id) { return document.getElementById(id); }
   function toast(message) {
     var node = el("toast");
@@ -195,8 +213,14 @@
   function show404() {
     var archive = el("archive");
     if (!archive) return;
-    archive.innerHTML = '<div style="min-height:100vh;background:#f7f7f7;color:#333;display:flex;align-items:center;justify-content:center;padding:28px;font-family:Arial,sans-serif"><div style="max-width:560px"><div style="font-size:13px;letter-spacing:2px;color:#777">LEVIATHAN GROUP</div><div style="font-size:76px;font-weight:300;margin:35px 0 12px">404</div><h2 style="font:500 28px Arial;color:#333">This site can’t be reached.</h2><p style="font-size:14px;line-height:1.8;color:#666">The webpage might be temporarily unavailable or permanently moved to a new web address.</p><hr style="border:0;border-top:1px solid #ddd;margin:30px 0"><h3 style="font-size:16px">Website Maintenance Notice</h3><p style="font-size:13px;color:#666">This website is currently not maintained.</p><p style="font-size:13px;color:#666">Last maintenance: December 2020</p><p style="font-size:11px;color:#999;margin-top:45px">Leviathan Children’s Welfare Foundation</p><button type="button" onclick="return window.handleAction(event)" data-action="reload" style="margin-top:25px;padding:10px 18px;border:1px solid #aaa;background:white;cursor:pointer">重新载入</button></div></div>';
+    window.clearTimeout(archiveTimer);
+    window.clearTimeout(transferTimer);
+    archive.classList.remove("sequence-active", "revealed");
     archive.classList.add("show");
+    archive.innerHTML = '<div class="transfer-screen"><div class="transfer-card"><div class="transfer-mark">✓</div><h3>正在为您转接联系人</h3><p>我们已为您找到一位可以提供帮助的联系人。</p><p class="transfer-contact">Bernice Miler</p><p>正在建立安全连接，请稍候。</p><div class="transfer-track"><div class="transfer-fill"></div></div><div class="transfer-percent">CONNECTING · 0–100%</div><p>请不要关闭此页面。</p></div></div>';
+    transferTimer = window.setTimeout(function () {
+      archive.innerHTML = '<div style="min-height:100vh;background:#f7f7f7;color:#333;display:flex;align-items:center;justify-content:center;padding:28px;font-family:Arial,sans-serif"><div style="max-width:560px"><div style="font-size:13px;letter-spacing:2px;color:#777">LEVIATHAN GROUP</div><div style="font-size:76px;font-weight:300;margin:35px 0 12px">404</div><h2 style="font:500 28px Arial;color:#333">This site can’t be reached.</h2><p style="font-size:14px;line-height:1.8;color:#666">The webpage might be temporarily unavailable or permanently moved to a new web address.</p><hr style="border:0;border-top:1px solid #ddd;margin:30px 0"><h3 style="font-size:16px">Website Maintenance Notice</h3><p style="font-size:13px;color:#666">This website is currently not maintained.</p><p style="font-size:13px;color:#666">Last maintenance: December 2020</p><p style="font-size:11px;color:#999;margin-top:45px">Leviathan Children’s Welfare Foundation</p><button type="button" onclick="return window.handleAction(event)" data-action="reload" style="margin-top:25px;padding:10px 18px;border:1px solid #aaa;background:white;cursor:pointer">重新载入</button></div></div>';
+    }, 4800);
   }
   window.handleAction = function (event) {
     var control = event.currentTarget || event.target;
@@ -221,6 +245,10 @@
       closeGate();
     } else if (action === "close-archive") {
       closeArchive();
+    } else if (action === "video-error") {
+      event.preventDefault();
+      toast("VIDEO FILE CORRUPTED · 无法读取视频文件。");
+      return false;
     } else if (action === "ark-404") {
       event.preventDefault();
       window.clearTimeout(archiveTimer);
