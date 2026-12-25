@@ -24,54 +24,46 @@
 .voice-screen{position:fixed;inset:0;z-index:1110;display:none;overflow:hidden;pointer-events:none;background:#050204;isolation:isolate}
 .archive.sequence-active .voice-screen{display:block}
 .voice-screen:before{content:"";position:absolute;inset:0;z-index:5;pointer-events:none;background:repeating-linear-gradient(0deg,transparent 0 3px,rgba(255,30,45,.12) 4px,transparent 5px);mix-blend-mode:screen;opacity:.7}
-.voice-screen:after{content:"";position:absolute;inset:0;z-index:6;pointer-events:none;background:#b00018;opacity:0;animation:final-red 5.2s linear forwards}
-.blood-line{position:absolute;left:3%;width:30%;white-space:normal;text-align:left;color:#d00020;font-weight:900;line-height:1.05;letter-spacing:0;font-size:clamp(17px,2.5vw,36px);text-shadow:0 0 5px #ff001e,0 0 15px #a00016;opacity:0;animation:line-appears .12s steps(1,end) forwards}
-.blood-line:nth-child(1){left:3%;width:31%;top:3%;text-align:left;animation-delay:.12s}
-.blood-line:nth-child(2){left:67%;width:30%;top:8%;text-align:right;animation-delay:.30s}
-.blood-line:nth-child(3){left:35%;width:31%;top:15%;text-align:center;animation-delay:.48s}
-.blood-line:nth-child(4){left:66%;width:31%;top:21%;text-align:right;animation-delay:.66s}
-.blood-line:nth-child(5){left:3%;width:31%;top:27%;text-align:left;animation-delay:.84s}
-.blood-line:nth-child(6){left:34%;width:32%;top:33%;text-align:center;animation-delay:1.02s}
-.blood-line:nth-child(7){left:67%;width:30%;top:39%;text-align:right;animation-delay:1.20s}
-.blood-line:nth-child(8){left:3%;width:31%;top:45%;text-align:left;animation-delay:1.38s}
-.blood-line:nth-child(9){left:66%;width:31%;top:51%;text-align:right;animation-delay:1.56s}
-.blood-line:nth-child(10){left:34%;width:32%;top:57%;text-align:center;animation-delay:1.74s}
-.blood-line:nth-child(11){left:3%;width:31%;top:63%;text-align:left;animation-delay:1.92s}
-.blood-line:nth-child(12){left:67%;width:30%;top:69%;text-align:right;animation-delay:2.10s}
-.blood-line:nth-child(13){left:35%;width:31%;top:75%;text-align:center;animation-delay:2.28s}
-.blood-line:nth-child(14){left:3%;width:31%;top:81%;text-align:left;animation-delay:2.46s}
-.blood-line:nth-child(15){left:66%;width:31%;top:87%;text-align:right;animation-delay:2.64s}
-.blood-line:nth-child(16){left:34%;width:32%;top:93%;text-align:center;animation-delay:2.82s}
-.blood-line:nth-child(17){left:66%;width:31%;top:5%;text-align:right;animation-delay:3.00s}
-.blood-line:nth-child(18){left:3%;width:31%;top:23%;text-align:left;animation-delay:3.18s}
-.blood-line:nth-child(19){left:35%;width:31%;top:42%;text-align:center;animation-delay:3.36s}
-.blood-line:nth-child(20){left:67%;width:30%;top:60%;text-align:right;animation-delay:3.54s}
-.blood-line:nth-child(21){left:3%;width:31%;top:76%;text-align:left;animation-delay:3.72s}
-.blood-line:nth-child(22){left:66%;width:31%;top:90%;text-align:right;animation-delay:3.90s}
-.blood-line:nth-child(1){top:3%;animation-delay:.12s}
-.blood-line:nth-child(2){top:9%;animation-delay:.30s}
-.blood-line:nth-child(3){top:15%;animation-delay:.48s}
-.blood-line:nth-child(4){top:21%;animation-delay:.66s}
-.blood-line:nth-child(5){top:27%;animation-delay:.84s}
-.blood-line:nth-child(6){top:33%;animation-delay:1.02s}
-.blood-line:nth-child(7){top:39%;animation-delay:1.20s}
-.blood-line:nth-child(8){top:45%;animation-delay:1.38s}
-.blood-line:nth-child(9){top:51%;animation-delay:1.56s}
-.blood-line:nth-child(10){top:57%;animation-delay:1.74s}
-.blood-line:nth-child(11){top:63%;animation-delay:1.92s}
-.blood-line:nth-child(12){top:69%;animation-delay:2.10s}
-.blood-line:nth-child(13){top:75%;animation-delay:2.28s}
-.blood-line:nth-child(14){top:81%;animation-delay:2.46s}
-.blood-line:nth-child(15){top:87%;animation-delay:2.64s}
-.blood-line:nth-child(16){top:93%;animation-delay:2.82s}
-.blood-line:nth-child(17){top:6%;animation-delay:3.00s}
-.blood-line:nth-child(18){top:24%;animation-delay:3.18s}
-.blood-line:nth-child(19){top:42%;animation-delay:3.36s}
-.blood-line:nth-child(20){top:60%;animation-delay:3.54s}
-.blood-line:nth-child(21){top:78%;animation-delay:3.72s}
-.blood-line:nth-child(22){top:90%;animation-delay:3.90s}
+.voice-screen:after{content:"";position:absolute;inset:0;z-index:6;pointer-events:none;background:#b00018;opacity:0;animation:final-red 7.2s linear forwards}
+.blood-line{position:absolute;width:39%;white-space:normal;text-align:left;color:#e00024;font-weight:900;line-height:1.04;letter-spacing:0;font-size:clamp(23px,3.1vw,46px);text-shadow:0 0 6px #ff001e,0 0 18px #a00016;opacity:0;animation:line-appears .12s steps(1,end) forwards}
+.blood-line:nth-child(1){left:2%;top:1%;text-align:left;animation-delay:0.12s}
+.blood-line:nth-child(2){left:34%;top:8%;text-align:center;animation-delay:0.29s}
+.blood-line:nth-child(3){left:66%;top:3%;text-align:right;animation-delay:0.46s}
+.blood-line:nth-child(4){left:3%;top:15%;text-align:left;animation-delay:0.63s}
+.blood-line:nth-child(5){left:35%;top:21%;text-align:center;animation-delay:0.80s}
+.blood-line:nth-child(6){left:65%;top:16%;text-align:right;animation-delay:0.97s}
+.blood-line:nth-child(7){left:2%;top:28%;text-align:left;animation-delay:1.14s}
+.blood-line:nth-child(8){left:34%;top:33%;text-align:center;animation-delay:1.31s}
+.blood-line:nth-child(9){left:66%;top:27%;text-align:right;animation-delay:1.48s}
+.blood-line:nth-child(10){left:3%;top:40%;text-align:left;animation-delay:1.65s}
+.blood-line:nth-child(11){left:35%;top:45%;text-align:center;animation-delay:1.82s}
+.blood-line:nth-child(12){left:65%;top:39%;text-align:right;animation-delay:1.99s}
+.blood-line:nth-child(13){left:2%;top:52%;text-align:left;animation-delay:2.16s}
+.blood-line:nth-child(14){left:34%;top:57%;text-align:center;animation-delay:2.33s}
+.blood-line:nth-child(15){left:66%;top:51%;text-align:right;animation-delay:2.50s}
+.blood-line:nth-child(16){left:3%;top:64%;text-align:left;animation-delay:2.67s}
+.blood-line:nth-child(17){left:35%;top:69%;text-align:center;animation-delay:2.84s}
+.blood-line:nth-child(18){left:65%;top:63%;text-align:right;animation-delay:3.01s}
+.blood-line:nth-child(19){left:2%;top:76%;text-align:left;animation-delay:3.18s}
+.blood-line:nth-child(20){left:34%;top:81%;text-align:center;animation-delay:3.35s}
+.blood-line:nth-child(21){left:66%;top:75%;text-align:right;animation-delay:3.52s}
+.blood-line:nth-child(22){left:3%;top:88%;text-align:left;animation-delay:3.69s}
+.blood-line:nth-child(23){left:35%;top:92%;text-align:center;animation-delay:3.86s}
+.blood-line:nth-child(24){left:65%;top:87%;text-align:right;animation-delay:4.03s}
+.blood-line:nth-child(25){left:18%;top:6%;text-align:left;animation-delay:4.20s}
+.blood-line:nth-child(26){left:48%;top:12%;text-align:center;animation-delay:4.37s}
+.blood-line:nth-child(27){left:8%;top:23%;text-align:right;animation-delay:4.54s}
+.blood-line:nth-child(28){left:43%;top:29%;text-align:left;animation-delay:4.71s}
+.blood-line:nth-child(29){left:72%;top:35%;text-align:center;animation-delay:4.88s}
+.blood-line:nth-child(30){left:20%;top:47%;text-align:right;animation-delay:5.05s}
+.blood-line:nth-child(31){left:51%;top:54%;text-align:left;animation-delay:5.22s}
+.blood-line:nth-child(32){left:12%;top:60%;text-align:center;animation-delay:5.39s}
+.blood-line:nth-child(33){left:46%;top:72%;text-align:right;animation-delay:5.56s}
+.blood-line:nth-child(34){left:75%;top:80%;text-align:left;animation-delay:5.73s}
+.blood-line:nth-child(35){left:24%;top:86%;text-align:center;animation-delay:5.90s}
+.blood-line:nth-child(36){left:53%;top:93%;text-align:right;animation-delay:6.07s}
 @keyframes line-appears{to{opacity:1}}
-@keyframes final-red{0%,76%{opacity:0}84%{opacity:.35}90%{opacity:.78}96%,100%{opacity:.92}}
+@keyframes final-red{0%,78%{opacity:0}86%{opacity:.35}93%{opacity:.78}98%,100%{opacity:.92}}
 .archive.sequence-active{animation:whole-page-shake 0.13s steps(1,end) infinite}
 @keyframes whole-page-shake{
   0%{transform:translate(0,0)}
@@ -127,7 +119,7 @@
 </main>
 <footer class="footer"><div class="eyebrow">LEVIATHAN CHILDREN'S WELFARE FOUNDATION</div><p>Every child deserves a little wonder at Christmas.</p><p>合作、资助及项目咨询：<a href="mailto:MiP@gmail.com">MiP@gmail.com</a></p><div class="tiny">© 2019 LEVIATHAN BIOTECHNOLOGY GROUP · ALL RIGHTS RESERVED · <a class="hidden-link" role="button" tabindex="0" data-action="open-gate" aria-label="Internal archive access" onclick="return window.handleAction(event)">INTERNAL</a></div><div class="morse" title="A decorative border detail" aria-label="Morse code decoration">-. --- - / .-. . .- .-..</div></footer>
 <div class="modal" id="gate"><div class="modalbox"><div class="eyebrow">RESTRICTED ARCHIVE</div><h2>Archive Access</h2><p class="lead">Please enter the access phrase to continue.</p><input id="code" type="text" autocomplete="off" placeholder="ACCESS CODE" aria-label="Access code"><div class="error" id="error"></div><button type="button" class="button" data-action="unlock" onclick="return window.handleAction(event)">UNLOCK ARCHIVE</button><p><button type="button" data-action="close-gate" style="border:0;background:none;color:#8a7b70;cursor:pointer;margin-top:12px;font-size:11px" onclick="return window.handleAction(event)">CANCEL</button></p></div></div>
-<div class="archive" id="archive"><div class="scan"></div><div class="voice-screen" aria-hidden="true"><div class="blood-line">好痛苦　好痛苦　好痛苦　好痛苦</div><div class="blood-line">我想回家　我想回家　我想回家</div><div class="blood-line">好痛苦好痛苦好痛苦好痛苦好痛苦</div><div class="blood-line">我没有不乖　我没有不乖</div><div class="blood-line">好痛苦　好痛苦　好痛苦</div><div class="blood-line">我的名字呢　我的名字呢</div><div class="blood-line">不要带我走　不要带我走</div><div class="blood-line">我想找妈妈　我想找妈妈</div><div class="blood-line">好痛苦好痛苦好痛苦好痛苦</div><div class="blood-line">我想回家　我想回家　我想回家</div><div class="blood-line">好痛苦　好痛苦</div><div class="blood-line">圣诞礼物呢　圣诞礼物呢</div><div class="blood-line">我没有不乖……</div><div class="blood-line">我的名字被拿走了</div><div class="blood-line">好痛苦好痛苦好痛苦好痛苦好痛苦</div><div class="blood-line">不要关灯　不要关灯</div><div class="blood-line">好痛苦　好痛苦　好痛苦　好痛苦</div><div class="blood-line">我想回家……我想回家……</div><div class="blood-line">好痛苦好痛苦好痛苦好痛苦</div><div class="blood-line">妈妈　妈妈　妈妈</div><div class="blood-line">好痛苦　好痛苦　好痛苦</div><div class="blood-line">我想回家　我想回家</div></div><div class="archive-inner"><div class="warning">⚠ UNAUTHORIZED ARCHIVE ACCESS · PROJECT ARK</div><h2>THEY ARE NOT SAFE.</h2><div class="sub">RECOVERED DATA / ARCHIVE NODE 2019 / STATUS: CORRUPTED</div><div class="archive-grid"><div class="evidence"><span>RECORD 01 · OBSERVATION WARD</span></div><div class="evidence"><span>RECORD 02 · MEDICAL RESEARCH</span></div><div class="evidence"><span>RECORD 03 · SUBJECT REGISTRY</span></div><div class="evidence"><span>RECORD 04 · RESTRICTED AREA</span></div></div>
+<div class="archive" id="archive"><div class="scan"></div><div class="voice-screen" aria-hidden="true"><div class="blood-line">好痛苦　好痛苦　好痛苦</div><div class="blood-line">我想回家　我想回家</div><div class="blood-line">好痛苦好痛苦好痛苦好痛苦</div><div class="blood-line">不要关门　求求你不要关门</div><div class="blood-line">我没有不乖　我真的没有</div><div class="blood-line">好痛苦　真的好痛苦</div><div class="blood-line">谁来帮帮我　谁来帮帮我</div><div class="blood-line">我想回家　我想回家　我想回家</div><div class="blood-line">好痛苦好痛苦好痛苦</div><div class="blood-line">不要碰我　不要碰我</div><div class="blood-line">我的名字呢　把名字还给我</div><div class="blood-line">好痛苦　好痛苦　好痛苦　好痛苦</div><div class="blood-line">我想见妈妈　我想见妈妈</div><div class="blood-line">我没有做错什么</div><div class="blood-line">好痛苦好痛苦好痛苦好痛苦好痛苦</div><div class="blood-line">放我出去　让我出去</div><div class="blood-line">我不想待在这里</div><div class="blood-line">好痛苦　好痛苦　好痛苦</div><div class="blood-line">有人听得见吗　有人吗</div><div class="blood-line">不要关灯　求求你</div><div class="blood-line">我想回家……我想回家……</div><div class="blood-line">好痛苦好痛苦好痛苦好痛苦</div><div class="blood-line">我已经很听话了</div><div class="blood-line">不要再给我打针了</div><div class="blood-line">好痛苦　好痛苦　好痛苦　好痛苦</div><div class="blood-line">圣诞礼物呢　我的礼物呢</div><div class="blood-line">我想要回自己的名字</div><div class="blood-line">不要把我一个人留在这里</div><div class="blood-line">好痛苦好痛苦好痛苦好痛苦好痛苦</div><div class="blood-line">我想回家　我想回家</div><div class="blood-line">妈妈　妈妈　妈妈</div><div class="blood-line">求求你们　让我出去</div><div class="blood-line">好痛苦　好痛苦　好痛苦</div><div class="blood-line">我没有不乖……我没有……</div><div class="blood-line">谁来救救我们</div><div class="blood-line">好痛苦好痛苦好痛苦好痛苦好痛苦</div></div><div class="archive-inner"><div class="warning">⚠ UNAUTHORIZED ARCHIVE ACCESS · PROJECT ARK</div><h2>THEY ARE NOT SAFE.</h2><div class="sub">RECOVERED DATA / ARCHIVE NODE 2019 / STATUS: CORRUPTED</div><div class="archive-grid"><div class="evidence"><span>RECORD 01 · OBSERVATION WARD</span></div><div class="evidence"><span>RECORD 02 · MEDICAL RESEARCH</span></div><div class="evidence"><span>RECORD 03 · SUBJECT REGISTRY</span></div><div class="evidence"><span>RECORD 04 · RESTRICTED AREA</span></div></div>
 <div class="log">[ARCHIVE ERROR] SUBJECT IDENTITIES: REDACTED<br>[ARCHIVE ERROR] WELFARE PROGRAM: MISREPRESENTED<br>[SYSTEM] PROJECT ARK / RECOVERED MESSAGE AVAILABLE</div>
 <article class="letter"><div class="warning">PERSONAL MESSAGE · RECOVERED DATA</div><h3>致发现这份档案的人</h3>
 <p>如果你能看到这段文字，说明你足够敏锐，发现了那些被隐藏在漂亮网页背后的东西。</p>
@@ -179,7 +171,7 @@
       archive.classList.add("revealed");
       var letter = archive.querySelector(".letter");
       if (letter) letter.scrollIntoView({ behavior: "smooth", block: "start" });
-    }, 5200);
+    }, 7200);
     archiveTimer = window.setTimeout(show404, 90000);
   }
   function closeArchive() {
