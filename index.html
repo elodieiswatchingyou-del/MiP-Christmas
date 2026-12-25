@@ -141,7 +141,7 @@
 <p>因此，我希望你能够了解并支持<strong>方舟行动</strong>。</p>
 <p>我们的目的，是揭露利维坦隐藏的人体实验，尽可能寻找并保护仍然受到实验项目影响的孩子，同时让被掩盖的事实重新得到关注。这并不是一件容易的事，我们需要更多愿意了解真相、提供帮助的人。</p>
 <p>我希望有一天，这些孩子能够真正离开那些地方，拥有正常的生活。也希望他们下一次迎来圣诞节时，不必再等待公司送上一份虚假的礼物，而是能够像生活在孤儿院外的其他孩子一样，自由地选择自己喜欢的东西。</p>
-<p><strong>为了那些孩子，也为了他们本应拥有的圣诞节。</strong></p><div class="signature">Louis Kronat</div><a class="ark" href="mailto:MiP@gmail.com?subject=Project%20Ark%20-%20I%20want%20to%20help">SUPPORT PROJECT ARK</a><div class="sub">CONTACT: MiP@gmail.com</div></article><div style="text-align:center"><button type="button" class="close-archive" data-action="close-archive" onclick="return window.handleAction(event)">CLOSE ARCHIVE</button><p class="sub">This recovered page may not remain available.</p></div></div></div>
+<p><strong>为了那些孩子，也为了他们本应拥有的圣诞节。</strong></p><div class="signature">Louis Kronat</div><a class="ark" href="#" data-action="ark-404" onclick="return window.handleAction(event)">SUPPORT PROJECT ARK</a><div class="sub">CONTACT: MiP@gmail.com</div></article><div style="text-align:center"><button type="button" class="close-archive" data-action="close-archive" onclick="return window.handleAction(event)">CLOSE ARCHIVE</button><p class="sub">This recovered page may not remain available.</p></div></div></div>
 <div class="toast" id="toast"></div>
 <script>
 (function () {
@@ -221,6 +221,11 @@
       closeGate();
     } else if (action === "close-archive") {
       closeArchive();
+    } else if (action === "ark-404") {
+      event.preventDefault();
+      window.clearTimeout(archiveTimer);
+      show404();
+      return false;
     } else if (action === "reload") {
       window.location.reload();
     }
