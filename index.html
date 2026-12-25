@@ -12,36 +12,50 @@
 
 .voice-screen{position:fixed;inset:0;z-index:1110;display:none;overflow:hidden;pointer-events:none;background:#050204;isolation:isolate}
 .archive.sequence-active .voice-screen{display:block}
-.voice-screen:before{content:"";position:absolute;inset:-30%;z-index:5;pointer-events:none;background:repeating-linear-gradient(0deg,transparent 0 3px,rgba(255,30,45,.12) 4px,transparent 5px);mix-blend-mode:screen;animation:scan-jitter .09s steps(2,end) infinite}
-.voice-screen:after{content:"";position:absolute;inset:0;z-index:6;pointer-events:none;background:#e8dfe0;opacity:0;animation:screen-strobe .19s steps(2,end) infinite}
-.blood-line{position:absolute;left:50%;top:50%;width:max-content;max-width:none;white-space:nowrap;color:#bd071b;font-weight:900;line-height:.9;letter-spacing:-.055em;text-shadow:0 0 5px #ff001e,0 0 18px #a00016,4px 2px 0 #3a000a,-3px -2px 0 #5b0010;opacity:.92;transform:translate(-50%,-50%) rotate(var(--tilt,0deg)) scaleX(var(--stretch,1));font-size:clamp(42px,9vw,112px);animation:blood-flicker .23s steps(2,end) infinite}
-.blood-line:nth-child(1){top:8%;left:42%;--tilt:-5deg;--stretch:1.5;font-size:clamp(38px,8vw,100px)}
-.blood-line:nth-child(2){top:17%;left:54%;--tilt:3deg;--stretch:1.1}
-.blood-line:nth-child(3){top:25%;left:40%;--tilt:-2deg;--stretch:1.8;font-size:clamp(55px,12vw,140px)}
-.blood-line:nth-child(4){top:34%;left:60%;--tilt:4deg;--stretch:1.3;font-size:clamp(34px,7vw,88px)}
-.blood-line:nth-child(5){top:43%;left:43%;--tilt:-4deg;--stretch:1.7;font-size:clamp(48px,10vw,122px)}
-.blood-line:nth-child(6){top:52%;left:55%;--tilt:2deg;--stretch:1.25;font-size:clamp(58px,13vw,150px)}
-.blood-line:nth-child(7){top:61%;left:38%;--tilt:-3deg;--stretch:1.8}
-.blood-line:nth-child(8){top:70%;left:58%;--tilt:5deg;--stretch:1.4;font-size:clamp(48px,10vw,120px)}
-.blood-line:nth-child(9){top:79%;left:42%;--tilt:-2deg;--stretch:1.65}
-.blood-line:nth-child(10){top:89%;left:57%;--tilt:3deg;--stretch:1.2;font-size:clamp(40px,8vw,98px)}
-.blood-line:nth-child(11){top:14%;left:20%;--tilt:90deg;--stretch:1.1;font-size:clamp(28px,5vw,64px);color:#e0182a}
-.blood-line:nth-child(12){top:47%;left:82%;--tilt:90deg;--stretch:1.2;font-size:clamp(28px,5vw,64px);color:#e0182a}
-.blood-line:nth-child(13){top:95%;left:25%;--tilt:-7deg;--stretch:1.4;font-size:clamp(30px,6vw,72px)}
-.blood-line:nth-child(14){top:4%;left:80%;--tilt:7deg;--stretch:1.5;font-size:clamp(30px,6vw,72px)}
-.blood-line:nth-child(15){top:37%;left:15%;--tilt:-8deg;--stretch:1.4;font-size:clamp(30px,6vw,72px)}
-.blood-line:nth-child(16){top:75%;left:85%;--tilt:8deg;--stretch:1.4;font-size:clamp(30px,6vw,72px)}
-.blood-line:nth-child(17){top:30%;left:52%;--tilt:1deg;--stretch:2.1;font-size:clamp(64px,14vw,164px);color:#f0192e}
-.blood-line:nth-child(18){top:57%;left:48%;--tilt:-1deg;--stretch:2;font-size:clamp(62px,13vw,154px);color:#f0192e}
-.blood-line:nth-child(19){top:68%;left:50%;--tilt:2deg;--stretch:1.9;font-size:clamp(52px,11vw,132px)}
-.blood-line:nth-child(20){top:21%;left:50%;--tilt:-3deg;--stretch:1.9;font-size:clamp(52px,11vw,132px)}
-.blood-line:nth-child(21){top:49%;left:50%;--tilt:0deg;--stretch:2.4;font-size:clamp(70px,16vw,180px);color:#ff1730}
-.blood-line:nth-child(22){top:83%;left:50%;--tilt:-4deg;--stretch:1.8;font-size:clamp(42px,9vw,108px)}
-.blood-line:nth-child(2n){animation-delay:-.07s}
-.blood-line:nth-child(3n){animation-delay:-.14s}
-@keyframes blood-flicker{0%,100%{opacity:.92;filter:blur(0);transform:translate(-50%,-50%) rotate(var(--tilt,0deg)) scaleX(var(--stretch,1)) scaleY(1)}35%{opacity:.38;filter:blur(1px)}50%{opacity:1;filter:blur(0);transform:translate(-49%,-51%) rotate(var(--tilt,0deg)) scaleX(calc(var(--stretch,1)*1.08)) scaleY(1.12)}72%{opacity:.68;filter:blur(2px)}}
-@keyframes screen-strobe{0%,100%{opacity:0}12%{opacity:.22}13%,38%{opacity:0}39%{opacity:.32}40%,70%{opacity:0}71%{opacity:.16}72%{opacity:0}}
-@keyframes scan-jitter{0%{transform:translate(0,0)}50%{transform:translate(3px,-2px)}100%{transform:translate(-2px,2px)}}
+.voice-screen:before{content:"";position:absolute;inset:0;z-index:5;pointer-events:none;background:repeating-linear-gradient(0deg,transparent 0 3px,rgba(255,30,45,.12) 4px,transparent 5px);mix-blend-mode:screen;opacity:.7}
+.voice-screen:after{content:"";position:absolute;inset:0;z-index:6;pointer-events:none;background:#b00018;opacity:0;animation:final-red 5.2s linear forwards}
+.blood-line{position:absolute;left:4%;width:92%;white-space:normal;text-align:center;color:#d00020;font-weight:900;line-height:1.05;letter-spacing:0;font-size:clamp(23px,4.5vw,54px);text-shadow:0 0 5px #ff001e,0 0 15px #a00016;opacity:0;animation:line-appears .12s steps(1,end) forwards}
+.blood-line:nth-child(1){top:3%;animation-delay:.12s}
+.blood-line:nth-child(2){top:9%;animation-delay:.30s}
+.blood-line:nth-child(3){top:15%;animation-delay:.48s}
+.blood-line:nth-child(4){top:21%;animation-delay:.66s}
+.blood-line:nth-child(5){top:27%;animation-delay:.84s}
+.blood-line:nth-child(6){top:33%;animation-delay:1.02s}
+.blood-line:nth-child(7){top:39%;animation-delay:1.20s}
+.blood-line:nth-child(8){top:45%;animation-delay:1.38s}
+.blood-line:nth-child(9){top:51%;animation-delay:1.56s}
+.blood-line:nth-child(10){top:57%;animation-delay:1.74s}
+.blood-line:nth-child(11){top:63%;animation-delay:1.92s}
+.blood-line:nth-child(12){top:69%;animation-delay:2.10s}
+.blood-line:nth-child(13){top:75%;animation-delay:2.28s}
+.blood-line:nth-child(14){top:81%;animation-delay:2.46s}
+.blood-line:nth-child(15){top:87%;animation-delay:2.64s}
+.blood-line:nth-child(16){top:93%;animation-delay:2.82s}
+.blood-line:nth-child(17){top:6%;animation-delay:3.00s}
+.blood-line:nth-child(18){top:24%;animation-delay:3.18s}
+.blood-line:nth-child(19){top:42%;animation-delay:3.36s}
+.blood-line:nth-child(20){top:60%;animation-delay:3.54s}
+.blood-line:nth-child(21){top:78%;animation-delay:3.72s}
+.blood-line:nth-child(22){top:90%;animation-delay:3.90s}
+@keyframes line-appears{to{opacity:1}}
+@keyframes final-red{0%,76%{opacity:0}84%{opacity:.35}90%{opacity:.78}96%,100%{opacity:.92}}
+.archive.sequence-active{animation:whole-page-shake 0.13s steps(1,end) infinite}
+@keyframes whole-page-shake{
+  0%{transform:translate(0,0)}
+  7%{transform:translate(-3px,1px)}
+  13%{transform:translate(2px,-2px)}
+  21%{transform:translate(1px,3px)}
+  29%{transform:translate(-4px,-1px)}
+  36%{transform:translate(3px,2px)}
+  44%{transform:translate(-1px,-3px)}
+  53%{transform:translate(4px,0)}
+  61%{transform:translate(-2px,2px)}
+  69%{transform:translate(1px,-4px)}
+  77%{transform:translate(-3px,3px)}
+  86%{transform:translate(3px,-1px)}
+  93%{transform:translate(-1px,2px)}
+  100%{transform:translate(0,0)}
+}
 .archive .letter{opacity:0;transform:translateY(26px);transition:opacity 1.2s ease,transform 1.2s ease}
 .archive.revealed .letter{opacity:1;transform:translateY(0)}
 .archive .log{opacity:0;transition:opacity .8s ease}
@@ -80,7 +94,7 @@
 </main>
 <footer class="footer"><div class="eyebrow">LEVIATHAN CHILDREN'S WELFARE FOUNDATION</div><p>Every child deserves a little wonder at Christmas.</p><p>合作、资助及项目咨询：<a href="mailto:MiP@gmail.com">MiP@gmail.com</a></p><div class="tiny">© 2019 LEVIATHAN BIOTECHNOLOGY GROUP · ALL RIGHTS RESERVED · <a class="hidden-link" role="button" tabindex="0" data-action="open-gate" aria-label="Internal archive access" onclick="return window.handleAction(event)">INTERNAL</a></div><div class="morse" title="A decorative border detail" aria-label="Morse code decoration">-. --- - / .-. . .- .-..</div></footer>
 <div class="modal" id="gate"><div class="modalbox"><div class="eyebrow">RESTRICTED ARCHIVE</div><h2>Archive Access</h2><p class="lead">Please enter the access phrase to continue.</p><input id="code" type="text" autocomplete="off" placeholder="ACCESS CODE" aria-label="Access code"><div class="error" id="error"></div><button type="button" class="button" data-action="unlock" onclick="return window.handleAction(event)">UNLOCK ARCHIVE</button><p><button type="button" data-action="close-gate" style="border:0;background:none;color:#8a7b70;cursor:pointer;margin-top:12px;font-size:11px" onclick="return window.handleAction(event)">CANCEL</button></p></div></div>
-<div class="archive" id="archive"><div class="scan"></div><div class="voice-screen" aria-hidden="true">\n  <div class="blood-line">好痛苦　好痛苦　好痛苦　好痛苦</div>\n  <div class="blood-line">我想回家　我想回家　我想回家</div>\n  <div class="blood-line">好痛苦好痛苦好痛苦好痛苦好痛苦</div>\n  <div class="blood-line">我没有不乖　我没有不乖</div>\n  <div class="blood-line">好痛苦　好痛苦　好痛苦</div>\n  <div class="blood-line">我的名字呢　我的名字呢</div>\n  <div class="blood-line">不要带我走　不要带我走</div>\n  <div class="blood-line">我想找妈妈　我想找妈妈</div>\n  <div class="blood-line">好痛苦好痛苦好痛苦好痛苦</div>\n  <div class="blood-line">我想回家　我想回家　我想回家</div>\n  <div class="blood-line">好痛苦　好痛苦</div>\n  <div class="blood-line">圣诞礼物呢　圣诞礼物呢</div>\n  <div class="blood-line">我没有不乖……</div>\n  <div class="blood-line">我的名字被拿走了</div>\n  <div class="blood-line">好痛苦好痛苦好痛苦好痛苦好痛苦</div>\n  <div class="blood-line">不要关灯　不要关灯</div>\n  <div class="blood-line">好痛苦　好痛苦　好痛苦　好痛苦</div>\n  <div class="blood-line">我想回家……我想回家……</div>\n  <div class="blood-line">好痛苦好痛苦好痛苦好痛苦</div>\n  <div class="blood-line">妈妈　妈妈　妈妈</div>\n  <div class="blood-line">好痛苦　好痛苦　好痛苦</div>\n  <div class="blood-line">我想回家　我想回家</div>\n</div><div class="archive-inner"><div class="warning">⚠ UNAUTHORIZED ARCHIVE ACCESS · PROJECT ARK</div><h2>THEY ARE NOT SAFE.</h2><div class="sub">RECOVERED DATA / ARCHIVE NODE 2019 / STATUS: CORRUPTED</div><div class="archive-grid"><div class="evidence"><span>RECORD 01 · OBSERVATION WARD</span></div><div class="evidence"><span>RECORD 02 · MEDICAL RESEARCH</span></div><div class="evidence"><span>RECORD 03 · SUBJECT REGISTRY</span></div><div class="evidence"><span>RECORD 04 · RESTRICTED AREA</span></div></div>
+<div class="archive" id="archive"><div class="scan"></div><div class="voice-screen" aria-hidden="true"><div class="blood-line">好痛苦　好痛苦　好痛苦　好痛苦</div><div class="blood-line">我想回家　我想回家　我想回家</div><div class="blood-line">好痛苦好痛苦好痛苦好痛苦好痛苦</div><div class="blood-line">我没有不乖　我没有不乖</div><div class="blood-line">好痛苦　好痛苦　好痛苦</div><div class="blood-line">我的名字呢　我的名字呢</div><div class="blood-line">不要带我走　不要带我走</div><div class="blood-line">我想找妈妈　我想找妈妈</div><div class="blood-line">好痛苦好痛苦好痛苦好痛苦</div><div class="blood-line">我想回家　我想回家　我想回家</div><div class="blood-line">好痛苦　好痛苦</div><div class="blood-line">圣诞礼物呢　圣诞礼物呢</div><div class="blood-line">我没有不乖……</div><div class="blood-line">我的名字被拿走了</div><div class="blood-line">好痛苦好痛苦好痛苦好痛苦好痛苦</div><div class="blood-line">不要关灯　不要关灯</div><div class="blood-line">好痛苦　好痛苦　好痛苦　好痛苦</div><div class="blood-line">我想回家……我想回家……</div><div class="blood-line">好痛苦好痛苦好痛苦好痛苦</div><div class="blood-line">妈妈　妈妈　妈妈</div><div class="blood-line">好痛苦　好痛苦　好痛苦</div><div class="blood-line">我想回家　我想回家</div></div><div class="archive-inner"><div class="warning">⚠ UNAUTHORIZED ARCHIVE ACCESS · PROJECT ARK</div><h2>THEY ARE NOT SAFE.</h2><div class="sub">RECOVERED DATA / ARCHIVE NODE 2019 / STATUS: CORRUPTED</div><div class="archive-grid"><div class="evidence"><span>RECORD 01 · OBSERVATION WARD</span></div><div class="evidence"><span>RECORD 02 · MEDICAL RESEARCH</span></div><div class="evidence"><span>RECORD 03 · SUBJECT REGISTRY</span></div><div class="evidence"><span>RECORD 04 · RESTRICTED AREA</span></div></div>
 <div class="log">[ARCHIVE ERROR] SUBJECT IDENTITIES: REDACTED<br>[ARCHIVE ERROR] WELFARE PROGRAM: MISREPRESENTED<br>[SYSTEM] PROJECT ARK / RECOVERED MESSAGE AVAILABLE</div>
 <article class="letter"><div class="warning">PERSONAL MESSAGE · RECOVERED DATA</div><h3>致发现这份档案的人</h3>
 <p>如果你能看到这段文字，说明你足够敏锐，发现了那些被隐藏在漂亮网页背后的东西。</p>
