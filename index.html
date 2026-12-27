@@ -387,6 +387,7 @@ body.paradise-corrupt .brand strong,body.paradise-corrupt .brand small{color:#dd
     var time = el("callTime");
     var error = el("callError");
     var finished = false;
+    var resetTriggered = false;
     function finishCall() {
       if (finished) return;
       finished = true;
@@ -407,7 +408,8 @@ body.paradise-corrupt .brand strong,body.paradise-corrupt .brand small{color:#dd
       var ss = Math.floor(t % 60);
       time.textContent = String(mm).padStart(2, "0") + ":" + String(ss).padStart(2, "0");
       if (t >= 269) {
-        if (!screen.classList.contains("call-shock")) {
+        if (!resetTriggered) {
+          resetTriggered = true;
           screen.classList.remove("call-complete");
           screen.classList.add("call-shock");
           darkness.style.opacity = "0.025";
