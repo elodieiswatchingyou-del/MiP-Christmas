@@ -119,6 +119,32 @@
 .evidence-credit{font:12px monospace;letter-spacing:1.4px;color:#d4b9bb;padding:18px 2px 0;text-align:center;text-shadow:0 0 10px #9b5559}.evidence-credit strong{display:block;font:700 19px Arial,sans-serif;letter-spacing:2.5px;color:#f0dfe0;margin-top:5px}
 
 @media(prefers-reduced-motion:reduce){.voice-screen:before,.voice-screen:after{animation:none}.blood-line{animation:none;opacity:.85}.archive .letter,.archive .log{transition:none}}
+
+/* Bernice Miller call sequence — driven by the audio playhead */
+.call-screen{position:fixed;inset:0;z-index:1200;overflow:hidden;background:#fafafa;color:#222;font-family:Arial,'Noto Serif SC',sans-serif;isolation:isolate}
+.call-darkness{position:absolute;inset:0;z-index:2;background:#000;opacity:.025;pointer-events:none;transition:opacity .18s linear}
+.call-grain{position:absolute;inset:-50%;z-index:4;pointer-events:none;opacity:0;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.92' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.34'/%3E%3C/svg%3E");mix-blend-mode:soft-light;animation:call-grain .22s steps(2,end) infinite}
+@keyframes call-grain{0%{transform:translate(0,0)}25%{transform:translate(2%,-1%)}50%{transform:translate(-1%,2%)}75%{transform:translate(1%,1%)}100%{transform:translate(-2%,-1%)}}
+.call-eye{position:absolute;z-index:3;left:50%;top:50%;width:18vmax;max-width:none;height:auto;max-height:none;object-fit:contain;transform:translate(-50%,-50%);opacity:0;pointer-events:none;transition:opacity .22s linear,width .22s linear;mix-blend-mode:multiply}
+.call-interface{position:absolute;z-index:5;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;transition:opacity 1.8s ease,color 1.8s ease}
+.call-brand{position:absolute;top:8%;font:10px monospace;letter-spacing:3px;color:#8b8b8b}
+.call-avatar{width:104px;height:104px;border-radius:50%;border:1px solid #ddd;background:#fff;display:grid;place-items:center;overflow:hidden;margin-bottom:24px;box-shadow:0 8px 35px #0000000d}
+.call-avatar img{width:76%;height:76%;object-fit:contain}
+.call-name{font-size:20px;letter-spacing:3px;font-weight:500}
+.call-status{font-size:12px;color:#888;margin-top:12px;letter-spacing:1px}
+.call-time{font:13px monospace;color:#888;margin-top:22px;font-variant-numeric:tabular-nums}
+.call-hangup{width:62px;height:62px;border:0;border-radius:50%;margin-top:48px;background:#c83236;color:white;font-size:24px;cursor:pointer;box-shadow:0 8px 24px #c8323633}
+.call-caption{position:absolute;bottom:7%;font:9px monospace;letter-spacing:2px;color:#aaa}
+.call-hidden{opacity:0;pointer-events:none}
+.call-finale{position:absolute;z-index:7;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;padding-bottom:9vh;opacity:0;pointer-events:none;transition:opacity 1.8s ease}
+.call-finale-visible{opacity:1;pointer-events:auto}
+.call-ended{font:11px monospace;letter-spacing:4px;color:#aaa;margin-bottom:22px}
+.call-finale button{border:1px solid #777;background:#111;color:#eee;padding:13px 30px;font:11px monospace;letter-spacing:2px;cursor:pointer}
+.call-complete .call-eye{mix-blend-mode:normal}
+.call-complete .call-finale{background:transparent}
+.call-error{position:absolute;z-index:9;left:50%;bottom:3%;transform:translateX(-50%);display:none;padding:10px 14px;background:#fff;color:#8f2528;font-size:12px;max-width:90%;text-align:center}
+.call-error-visible{display:block}
+@media(max-width:600px){.call-avatar{width:86px;height:86px}.call-name{font-size:17px}.call-hangup{width:58px;height:58px}}
 </style>
 </head>
 <body>
@@ -204,7 +230,7 @@
       archive.classList.remove("sequence-active");
       archive.classList.add("revealed");
     }, 9200);
-    archiveTimer = window.setTimeout(show404, 90000);
+    // The call is started only when the visitor chooses to contact Bernice.
   }
   function closeArchive() {
     window.clearTimeout(archiveTimer);
@@ -219,10 +245,88 @@
     window.clearTimeout(transferTimer);
     archive.classList.remove("sequence-active", "revealed");
     archive.classList.add("show");
-    archive.innerHTML = '<div class="transfer-screen"><div class="transfer-card"><div class="transfer-mark">✓</div><h3>正在为您转接联系人</h3><p>我们已为您找到一位可以提供帮助的联系人。</p><p class="transfer-contact">Bernice Miler</p><p>正在建立安全连接，请稍候。</p><div class="transfer-track"><div class="transfer-fill"></div></div><div class="transfer-percent">CONNECTING · 0–100%</div><p>请不要关闭此页面。</p></div></div>';
-    transferTimer = window.setTimeout(function () {
-      archive.innerHTML = '<div style="min-height:100vh;background:#f7f7f7;color:#333;display:flex;align-items:center;justify-content:center;padding:28px;font-family:Arial,sans-serif"><div style="max-width:560px"><div style="font-size:13px;letter-spacing:2px;color:#777">LEVIATHAN GROUP</div><div style="font-size:76px;font-weight:300;margin:35px 0 12px">404</div><h2 style="font:500 28px Arial;color:#333">This site can’t be reached.</h2><p style="font-size:14px;line-height:1.8;color:#666">The webpage might be temporarily unavailable or permanently moved to a new web address.</p><hr style="border:0;border-top:1px solid #ddd;margin:30px 0"><h3 style="font-size:16px">Website Maintenance Notice</h3><p style="font-size:13px;color:#666">This website is currently not maintained.</p><p style="font-size:13px;color:#666">2020</p><p style="font-size:11px;color:#999;margin-top:45px">Leviathan Children’s Welfare Foundation</p><button type="button" onclick="return window.handleAction(event)" data-action="reload" style="margin-top:25px;padding:10px 18px;border:1px solid #aaa;background:white;cursor:pointer">重新载入</button></div></div>';
-    }, 4800);
+    document.body.style.overflow = "hidden";
+    archive.innerHTML = '<div class="call-screen" id="callScreen">' +
+      '<div class="call-darkness" id="callDarkness"></div>' +
+      '<div class="call-grain" id="callGrain"></div>' +
+      '<img class="call-eye" id="callEye" src="assets/IMG_4507.PNG" alt="Leviathan eye">' +
+      '<audio id="callAudio" preload="auto" src="assets/bernice-call.mp3"></audio>' +
+      '<div class="call-interface" id="callInterface">' +
+        '<div class="call-brand">LEVIATHAN SECURE LINE</div>' +
+        '<div class="call-avatar"><img src="assets/IMG_4507.PNG" alt=""></div>' +
+        '<div class="call-name">BERNICE MILLER</div>' +
+        '<div class="call-status" id="callStatus">正在接通……</div>' +
+        '<div class="call-time" id="callTime">00:00</div>' +
+        '<button class="call-hangup" type="button" id="callHangup" aria-label="挂断电话">✕</button>' +
+        '<div class="call-caption">INCOMING CONNECTION · 2019</div>' +
+      '</div>' +
+      '<div class="call-finale" id="callFinale">' +
+        '<div class="call-ended">CALL ENDED</div>' +
+        '<button type="button" id="callFinalHangup">挂断电话</button>' +
+      '</div>' +
+      '<div class="call-error" id="callError">无法播放通话录音。请检查网络连接后重试。</div>' +
+    '</div>';
+    var audio = el("callAudio");
+    var screen = el("callScreen");
+    var darkness = el("callDarkness");
+    var grain = el("callGrain");
+    var eye = el("callEye");
+    var ui = el("callInterface");
+    var finale = el("callFinale");
+    var status = el("callStatus");
+    var time = el("callTime");
+    var error = el("callError");
+    var finished = false;
+    function finishCall() {
+      if (finished) return;
+      finished = true;
+      audio.pause();
+      ui.classList.add("call-hidden");
+      finale.classList.add("call-finale-visible");
+      screen.classList.add("call-complete");
+      darkness.style.opacity = "0.96";
+      eye.style.opacity = "1";
+      eye.style.width = "220vmax";
+    }
+    function syncCall() {
+      var t = audio.currentTime || 0;
+      var duration = isFinite(audio.duration) && audio.duration > 0 ? audio.duration : 281.2;
+      var mm = Math.floor(t / 60);
+      var ss = Math.floor(t % 60);
+      time.textContent = String(mm).padStart(2, "0") + ":" + String(ss).padStart(2, "0");
+      var grey = Math.max(0, Math.min(1, (t - 180) / 16));
+      var dark = t < 180 ? 0.025 + (t / 180) * 0.035 : 0.06 + grey * 0.38;
+      if (t > 196) dark = 0.44 + Math.min(0.52, (t - 196) / Math.max(1, duration - 196) * 0.52);
+      darkness.style.opacity = String(Math.min(0.96, dark));
+      var reveal = Math.max(0, Math.min(1, (t - 180) / Math.max(1, duration - 180)));
+      eye.style.opacity = String(reveal);
+      eye.style.width = (18 + reveal * 202) + "vmax";
+      eye.style.filter = "contrast(" + (1 + reveal * 0.35) + ") brightness(" + (1 - reveal * 0.25) + ")";
+      grain.style.opacity = String(t < 180 ? 0 : Math.min(0.82, 0.12 + grey * 0.32 + reveal * 0.38));
+      if (t >= 180 && t < 196) status.textContent = "信号不稳定";
+      else if (t >= 196) status.textContent = "连接异常";
+      if (t >= duration - 0.15) finishCall();
+    }
+    el("callHangup").addEventListener("click", finishCall);
+    el("callFinalHangup").addEventListener("click", closeArchive);
+    audio.addEventListener("timeupdate", syncCall);
+    audio.addEventListener("seeked", syncCall);
+    audio.addEventListener("ended", finishCall);
+    audio.addEventListener("error", function () { error.classList.add("call-error-visible"); });
+    audio.play().then(function () {
+      status.textContent = "通话中";
+    }).catch(function () {
+      error.classList.add("call-error-visible");
+      status.textContent = "点击页面以开始播放";
+      screen.addEventListener("click", function retryPlayback(event) {
+        if (event.target.closest("button")) return;
+        audio.play().then(function () {
+          error.classList.remove("call-error-visible");
+          status.textContent = "通话中";
+        }).catch(function () {});
+        screen.removeEventListener("click", retryPlayback);
+      }, { once: true });
+    });
   }
   window.handleAction = function (event) {
     var control = event.currentTarget || event.target;
