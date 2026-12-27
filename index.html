@@ -146,6 +146,45 @@
 .call-error{position:absolute;z-index:9;left:50%;bottom:3%;transform:translateX(-50%);display:none;padding:10px 14px;background:#fff;color:#8f2528;font-size:12px;max-width:90%;text-align:center}
 .call-error-visible{display:block}
 @media(max-width:600px){.call-avatar{width:86px;height:86px}.call-name{font-size:17px}.call-hangup{width:58px;height:58px}}
+
+.call-shock{animation:call-shake .38s steps(2,end) 1!important}
+@keyframes call-shake{
+  0%{transform:translate(0,0) rotate(0)}
+  9%{transform:translate(-18px,9px) rotate(-1.2deg)}
+  20%{transform:translate(21px,-13px) rotate(1.8deg)}
+  33%{transform:translate(-14px,-17px) rotate(-1.5deg)}
+  47%{transform:translate(17px,12px) rotate(1.3deg)}
+  62%{transform:translate(-11px,6px) rotate(-.8deg)}
+  78%{transform:translate(7px,-5px) rotate(.5deg)}
+  100%{transform:translate(0,0) rotate(0)}
+}
+/* The final corrupted homepage keeps its original structure and controls. */
+body.paradise-corrupt{overflow-x:hidden!important;background:#080808!important;color:#d7d7d7!important;filter:contrast(1.08)}
+body.paradise-corrupt:before{background-image:none!important}
+body.paradise-corrupt .heroimg,
+body.paradise-corrupt .evidence,
+body.paradise-corrupt .giftbox,
+body.paradise-corrupt .feature,
+body.paradise-corrupt .article,
+body.paradise-corrupt .creator-credit,
+body.paradise-corrupt .gift{background-image:none!important;background-color:#111!important}
+body.paradise-corrupt img:not(header .brand img){display:none!important}
+body.paradise-corrupt .brand img{display:block!important;opacity:1!important;filter:none!important}
+body.paradise-corrupt header{background:#090909;border-bottom:1px solid #6f1d20;transform:translateX(5px) rotate(-.35deg)}
+body.paradise-corrupt nav{gap:7px 29px;transform:rotate(.8deg)}
+body.paradise-corrupt main .hero{transform:translateX(-7px) rotate(.25deg)}
+body.paradise-corrupt main .section:nth-of-type(odd){transform:translateX(8px) rotate(-.45deg)}
+body.paradise-corrupt main .section:nth-of-type(even){transform:translateX(-6px) rotate(.35deg)}
+body.paradise-corrupt .heroimg{min-height:270px;border-color:#171717;box-shadow:12px 8px 0 #4a1015}
+body.paradise-corrupt .article{border-color:#6d2026;box-shadow:8px 8px 0 #390d12}
+body.paradise-corrupt .gift,body.paradise-corrupt .feature{border-color:#68252a;transform:rotate(-.7deg)}
+body.paradise-corrupt .footer{background:#050505;border-top:2px solid #7c2028}
+body.paradise-corrupt .ornament{border-color:#7b1c25;transform:rotate(.8deg)}
+body.paradise-corrupt .morse{background:#090909;color:#d7d7d7}
+body.paradise-corrupt .hidden-link{pointer-events:none!important;opacity:.18!important;cursor:not-allowed!important}
+body.paradise-corrupt button,body.paradise-corrupt a{filter:grayscale(1);border-color:#6b2428!important}
+body.paradise-corrupt .brand strong,body.paradise-corrupt .brand small{color:#ddd}
+
 </style>
 </head>
 <body>
@@ -237,7 +276,51 @@
     window.clearTimeout(archiveTimer);
     var archive = el("archive");
     if (archive) archive.classList.remove("show");
+    var transfer = el("berniceTransfer");
+    var call = el("callScreen");
+    if (transfer) transfer.remove();
+    if (call) call.remove();
     document.body.style.overflow = "";
+    if (document.body.classList.contains("paradise-corrupt")) {
+      window.scrollTo({top:0,behavior:"instant"});
+    }
+  }
+  function corruptHomepage() {
+    var body = document.body;
+    if (body.classList.contains("paradise-corrupt")) return;
+    closeArchive();
+    body.classList.add("paradise-corrupt");
+    var phrase = "Welcome to Paradise City";
+    var morse = ".-- . .-.. -.-. --- -- . / - --- / .--. .- .-. .- -.. .. ... . / -.-. .. - -.--";
+    var walker = document.createTreeWalker(body, NodeFilter.SHOW_TEXT);
+    var nodes = [];
+    while (walker.nextNode()) nodes.push(walker.currentNode);
+    nodes.forEach(function(node) {
+      if (!node.nodeValue || !node.nodeValue.trim()) return;
+      if (node.parentElement && /^(SCRIPT|STYLE|NOSCRIPT)$/i.test(node.parentElement.tagName)) return;
+      var count = Math.max(1, Math.min(10, Math.ceil(node.nodeValue.trim().length / phrase.length)));
+      node.nodeValue = Array(count).fill(phrase).join(" ");
+    });
+    body.querySelectorAll("*").forEach(function(node) {
+      ["title","aria-label","alt","placeholder","value"].forEach(function(attr) {
+        if (!node.hasAttribute || !node.hasAttribute(attr)) return;
+        if (attr === "value" && node.tagName === "INPUT" && node.type === "text") {
+          node.setAttribute(attr, phrase);
+          node.value = phrase;
+        } else {
+          node.setAttribute(attr, phrase);
+        }
+      });
+    });
+    var morseNode = body.querySelector(".morse");
+    if (morseNode) morseNode.textContent = morse + " / " + morse;
+    var internal = body.querySelector('[data-action="open-gate"]');
+    if (internal) {
+      internal.setAttribute("aria-disabled","true");
+      internal.setAttribute("tabindex","-1");
+      internal.removeAttribute("role");
+    }
+    window.scrollTo({top:0,behavior:"instant"});
   }
   function show404() {
     var archive = el("archive");
@@ -308,12 +391,14 @@
       if (finished) return;
       finished = true;
       audio.pause();
-      ui.classList.add("call-hidden");
-      finale.classList.add("call-finale-visible");
-      screen.classList.add("call-complete");
-      darkness.style.opacity = "0.96";
-      eye.style.opacity = "1";
-      eye.style.width = "220vmax";
+      status.textContent = "通话结束";
+      ui.classList.remove("call-hidden");
+      finale.classList.remove("call-finale-visible");
+      screen.classList.remove("call-complete");
+      darkness.style.opacity = "0.025";
+      grain.style.opacity = "0";
+      eye.style.opacity = "0";
+      eye.style.width = "18vmax";
     }
     function syncCall() {
       var t = audio.currentTime || 0;
@@ -321,21 +406,37 @@
       var mm = Math.floor(t / 60);
       var ss = Math.floor(t % 60);
       time.textContent = String(mm).padStart(2, "0") + ":" + String(ss).padStart(2, "0");
-      var grey = Math.max(0, Math.min(1, (t - 180) / 16));
-      var dark = t < 180 ? 0.025 + (t / 180) * 0.035 : 0.06 + grey * 0.38;
-      if (t > 196) dark = 0.44 + Math.min(0.52, (t - 196) / Math.max(1, duration - 196) * 0.52);
-      darkness.style.opacity = String(Math.min(0.96, dark));
-      var reveal = Math.max(0, Math.min(1, (t - 180) / Math.max(1, duration - 180)));
-      eye.style.opacity = String(reveal);
-      eye.style.width = (18 + reveal * 202) + "vmax";
-      eye.style.filter = "contrast(" + (1 + reveal * 0.35) + ") brightness(" + (1 - reveal * 0.25) + ")";
-      grain.style.opacity = String(t < 180 ? 0 : Math.min(0.82, 0.12 + grey * 0.32 + reveal * 0.38));
-      if (t >= 180 && t < 196) status.textContent = "信号不稳定";
-      else if (t >= 196) status.textContent = "连接异常";
+      if (t >= 269) {
+        if (!screen.classList.contains("call-shock")) {
+          screen.classList.remove("call-complete");
+          screen.classList.add("call-shock");
+          darkness.style.opacity = "0.025";
+          grain.style.opacity = "0";
+          eye.style.opacity = "0";
+          eye.style.width = "18vmax";
+          eye.style.filter = "none";
+          ui.classList.remove("call-hidden");
+          finale.classList.remove("call-finale-visible");
+          status.textContent = "通话中";
+          window.setTimeout(function () { screen.classList.remove("call-shock"); }, 430);
+        }
+      } else {
+        var grey = Math.max(0, Math.min(1, (t - 180) / 16));
+        var dark = t < 180 ? 0.025 + (t / 180) * 0.035 : 0.06 + grey * 0.38;
+        if (t > 196) dark = 0.44 + Math.min(0.52, (t - 196) / Math.max(1, duration - 196) * 0.52);
+        darkness.style.opacity = String(Math.min(0.96, dark));
+        var reveal = Math.max(0, Math.min(1, (t - 180) / Math.max(1, duration - 180)));
+        eye.style.opacity = String(reveal);
+        eye.style.width = (18 + reveal * 202) + "vmax";
+        eye.style.filter = "contrast(" + (1 + reveal * 0.35) + ") brightness(" + (1 - reveal * 0.25) + ")";
+        grain.style.opacity = String(t < 180 ? 0 : Math.min(0.82, 0.12 + grey * 0.32 + reveal * 0.38));
+        if (t >= 180 && t < 196) status.textContent = "信号不稳定";
+        else if (t >= 196) status.textContent = "连接异常";
+      }
       if (t >= duration - 0.15) finishCall();
     }
-    el("callHangup").addEventListener("click", finishCall);
-    el("callFinalHangup").addEventListener("click", closeArchive);
+    el("callHangup").addEventListener("click", corruptHomepage);
+    el("callFinalHangup").addEventListener("click", corruptHomepage);
     audio.addEventListener("timeupdate", syncCall);
     audio.addEventListener("seeked", syncCall);
     audio.addEventListener("ended", finishCall);
@@ -359,6 +460,10 @@
     var control = event.currentTarget || event.target;
     if (!control || !control.getAttribute) return true;
     var action = control.getAttribute("data-action");
+    if (action === "open-gate" && document.body.classList.contains("paradise-corrupt")) {
+      event.preventDefault();
+      return false;
+    }
     if (action === "gift") {
       toast("感谢！礼物 " + control.getAttribute("data-gift") + " 已登记为虚拟送达。");
     } else if (action === "open-gate") {
