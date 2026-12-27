@@ -130,6 +130,7 @@
 .call-brand{position:absolute;top:8%;font:10px monospace;letter-spacing:3px;color:#8b8b8b}
 .call-avatar{width:104px;height:104px;border-radius:50%;border:1px solid #ddd;background:#fff;display:grid;place-items:center;overflow:hidden;margin-bottom:24px;box-shadow:0 8px 35px #0000000d}
 .call-avatar img{width:76%;height:76%;object-fit:contain}
+.call-avatar{position:relative;background:radial-gradient(circle at 50% 38%,#f1f1f1 0 28%,#e7e7e7 29% 100%)}.anonymous-avatar{position:relative;width:100%;height:100%;overflow:hidden;background:linear-gradient(145deg,#ededed,#d4d4d4)}.anonymous-avatar:before{content:'';position:absolute;width:38%;height:38%;left:31%;top:13%;border-radius:50%;background:#777;filter:blur(7px);opacity:.78}.anonymous-avatar:after{content:'';position:absolute;width:76%;height:58%;left:12%;bottom:-14%;border-radius:48% 48% 18% 18%;background:#777;filter:blur(12px);opacity:.72}.anonymous-avatar span{position:absolute;inset:0;background:radial-gradient(ellipse at center,transparent 25%,#ffffff88 78%);z-index:1}
 .call-name{font-size:20px;letter-spacing:3px;font-weight:500}
 .call-status{font-size:12px;color:#888;margin-top:12px;letter-spacing:1px}
 .call-time{font:13px monospace;color:#888;margin-top:22px;font-variant-numeric:tabular-nums}
@@ -246,26 +247,52 @@
     archive.classList.remove("sequence-active", "revealed");
     archive.classList.add("show");
     document.body.style.overflow = "hidden";
-    archive.innerHTML = '<div class="call-screen" id="callScreen">' +
-      '<div class="call-darkness" id="callDarkness"></div>' +
-      '<div class="call-grain" id="callGrain"></div>' +
-      '<img class="call-eye" id="callEye" src="assets/IMG_4507.PNG" alt="Leviathan eye">' +
-      '<audio id="callAudio" preload="auto" src="assets/bernice-call.mp3"></audio>' +
-      '<div class="call-interface" id="callInterface">' +
-        '<div class="call-brand">LEVIATHAN SECURE LINE</div>' +
-        '<div class="call-avatar"><img src="assets/IMG_4507.PNG" alt=""></div>' +
-        '<div class="call-name">BERNICE MILLER</div>' +
-        '<div class="call-status" id="callStatus">正在接通……</div>' +
-        '<div class="call-time" id="callTime">00:00</div>' +
-        '<button class="call-hangup" type="button" id="callHangup" aria-label="挂断电话">✕</button>' +
-        '<div class="call-caption">INCOMING CONNECTION · 2019</div>' +
-      '</div>' +
-      '<div class="call-finale" id="callFinale">' +
-        '<div class="call-ended">CALL ENDED</div>' +
-        '<button type="button" id="callFinalHangup">挂断电话</button>' +
-      '</div>' +
-      '<div class="call-error" id="callError">无法播放通话录音。请检查网络连接后重试。</div>' +
-    '</div>';
+    var oldTransfer = el("berniceTransfer");
+    var oldCall = el("callScreen");
+    if (oldTransfer) oldTransfer.remove();
+    if (oldCall) oldCall.remove();
+    archive.insertAdjacentHTML("beforeend",
+      '<div class="transfer-screen" id="berniceTransfer">' +
+        '<div class="transfer-card">' +
+          '<div class="transfer-mark">↗</div>' +
+          '<h3>正在建立安全连接</h3>' +
+          '<p>正在联系指定联系人：</p>' +
+          '<p class="transfer-contact">BERNICE MILLER</p>' +
+          '<p>请稍候，连接请求正在处理中。</p>' +
+          '<div class="transfer-track"><div class="transfer-fill"></div></div>' +
+          '<div class="transfer-percent">ESTABLISHING CONNECTION · PLEASE WAIT</div>' +
+        '</div>' +
+      '</div>');
+    transferTimer = window.setTimeout(function () {
+      var transfer = el("berniceTransfer");
+      if (transfer) transfer.remove();
+      startBerniceCall();
+    }, 4800);
+  }
+  function startBerniceCall() {
+    var archive = el("archive");
+    if (!archive) return;
+    archive.insertAdjacentHTML("beforeend",
+      '<div class="call-screen" id="callScreen">' +
+        '<div class="call-darkness" id="callDarkness"></div>' +
+        '<div class="call-grain" id="callGrain"></div>' +
+        '<img class="call-eye" id="callEye" src="assets/IMG_4507.PNG" alt="Leviathan eye">' +
+        '<audio id="callAudio" preload="auto" src="assets/bernice-call.mp3"></audio>' +
+        '<div class="call-interface" id="callInterface">' +
+          '<div class="call-brand">LEVIATHAN SECURE LINE</div>' +
+          '<div class="call-avatar"><div class="anonymous-avatar" aria-label="Anonymous caller"><span></span></div></div>' +
+          '<div class="call-name">BERNICE MILLER</div>' +
+          '<div class="call-status" id="callStatus">正在接通……</div>' +
+          '<div class="call-time" id="callTime">00:00</div>' +
+          '<button class="call-hangup" type="button" id="callHangup" aria-label="挂断电话">✕</button>' +
+          '<div class="call-caption">INCOMING CONNECTION · 2036</div>' +
+        '</div>' +
+        '<div class="call-finale" id="callFinale">' +
+          '<div class="call-ended">CALL ENDED</div>' +
+          '<button type="button" id="callFinalHangup">挂断电话</button>' +
+        '</div>' +
+        '<div class="call-error" id="callError">无法播放通话录音。请检查网络连接后重试。</div>' +
+      '</div>');
     var audio = el("callAudio");
     var screen = el("callScreen");
     var darkness = el("callDarkness");
